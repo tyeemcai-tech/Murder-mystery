@@ -1,0 +1,5 @@
+# Python packages. Ollama and its model are installed separately (see README).
+fastapi
+uvicorn
+requests
+httpx  # only needed for the test

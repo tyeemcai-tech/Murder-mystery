@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murder Mystery Engine</title>
+<link rel="stylesheet" href="/static/style.css">
+<main>
+<section id="left">
+<div id="people"></div>
+<div id="room">
+<svg viewBox="50 -50 300 300"><path d="M145 200Q150 125 200 125Q250 125 255 200Z" id="shirt"/><ellipse cx="200" cy="85" rx="28" ry="38" fill="#c9a88c"/><path d="M188 80h5M208 80h5M192 107h16" stroke="#221" stroke-width="3"/><ellipse cx="188" cy="188" rx="11" ry="7" fill="#c9a88c"/><ellipse cx="212" cy="188" rx="11" ry="7" fill="#c9a88c"/></svg>
+<img id="photo" alt="" hidden><div id="fx"></div><div id="spots"></div><div id="tag"></div><div id="zoom" hidden></div>
+</div>
+</section>
+<section id="right">
+<button type="button" id="open">📌 My office board</button><div id="todo"></div>
+<div id="box" aria-live="polite"></div>
+<div id="topics"></div>
+<form id="chat"><input id="text" maxlength="300" aria-label="Your question" placeholder="Ask anything"><button>Ask</button></form>
+<div id="board" hidden><h3>Office board</h3><p>Saved stories: tick the two that clash.</p><div id="notes"></div>
+<h4>Pick your suspects</h4><div id="picks"></div>
+<button type="button" id="save">Save suspects</button><button type="button" id="next">Next round ▶</button></div>
+<div id="case"></div>
+</section>
+</main>
+<script src="/static/app.js"></script></html>

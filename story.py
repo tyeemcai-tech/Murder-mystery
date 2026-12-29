@@ -1,0 +1,48 @@
+"""The case file. SPOILERS if you want to play it blind."""
+def S(name, persona, alibi, saw, clue, truth, triggers, r2, r3, r4, look):
+    return dict(name=name, persona=persona, alibi=alibi, saw=saw, clue=clue, truth=truth,
+                triggers=triggers, r2=r2, r3=r3, r4=r4, look=look)
+# look: spot -> (what you notice, question, answer)
+SUSPECTS = {
+ "whitmore": S("Professor Whitmore", "Chemistry lecturer. Courteous, proud, easily flustered.",
+   "Parkham came at half past one. I paid him, he left, and I went home at two. I left my laboratory unlocked.",
+   "Pike, the janitor, hovering by my door. He is always hovering.", "promissory note",
+   "Very well, I had not paid him in full. He called me dishonest and threatened my post.", ["debt", "money", "loan"],
+   "My mineral cabinet was pledged to Parkham alone. I never sold it to anyone.",
+   "Pike? I give him presents every year. We get on splendidly.",
+   "Any bones in my furnace are anatomy specimens. Parkham had no false teeth that I ever saw.",
+   {"armpit": ("The armpits of his coat are torn and crudely mended.", "Is money tight?", "A professor's salary is modest. That is no crime."),
+    "hands": ("His fingertips are stained dark green.", "What have you been cleaning?", "Copper salts. I am a chemist, sir!")}),
+ "pike": S("Pike", "The college janitor. Watchful, stubborn, short of money.",
+   "I was sweeping the hall until four. The professor's door was bolted from inside all that time, and I heard water running.",
+   "The wall by his furnace was hot enough to burn my hand.", "payment ledger",
+   "All right. I sell bodies to the anatomy students, and I feared you'd pin this on me.", ["night", "bodies", "anatomy", "reward"],
+   "I once heard Mr. Parkham shout at the professor about money.",
+   "He gave me an order for a Thanksgiving turkey. First thing he ever gave me in seven years.",
+   "I broke through the wall under his privy with a chisel. I won't say what I saw without a constable.",
+   {"hands": ("His knuckles are raw and full of brick dust.", "Been breaking down a wall?", "A janitor mends things. Sometimes he opens them."),
+    "head": ("His eyes are red from lack of sleep.", "What keeps you up at night?", "Wondering who'll be blamed first. A professor, or me?")}),
+ "shaw": S("Mr. Shaw", "Parkham's brother-in-law. Cold, exact, impatient.",
+   "I was at my counting house all afternoon.", "Nothing on Friday. I was not at the college.", "bill of sale",
+   "I told Parkham that very morning that Whitmore had sold me the cabinet. He was furious.", ["minerals", "collection", "mortgage"],
+   "Whitmore sold me that mineral cabinet last spring. It is mine.",
+   "The family offers a reward. Whitmore called to say Parkham left him alive and paid.",
+   "Parkham wore a set of teeth made by Dr. Keene. Ask the dentist.",
+   {"armpit": ("A folded paper peeks from his inside pocket.", "Is that a receipt?", "A private account. Nothing you may read yet."),
+    "head": ("His jaw tightens at Whitmore's name.", "Do you dislike the professor?", "I dislike being made a fool of.")}),
+ "clara": S("Clara", "A flower seller outside the college. Sharp, wary of gentlemen.",
+   "At my stall on the front steps from noon until dusk.",
+   "Mr. Parkham went in at half past one. He never came out past me.", None, None, ["police", "coin"],
+   "Mr. Parkham looked angry going in, waving a paper.",
+   "The professor left late, after dark, with a bundle under his arm.",
+   "Parkham flashed new false teeth at me when he bought a flower. Proud of them, he was.",
+   {"head": ("She keeps glancing at the college door.", "Who are you watching for?", "The professor. He's not looked me in the eye since Friday."),
+    "hands": ("She is holding a wilted buttonhole.", "Was that meant for someone?", "Mr. Parkham said he'd collect it on his way out.")}),
+}
+ROUNDS = [
+ {"title": "1. The disappearance", "places": {}, "clash": {"whitmore.alibi", "pike.alibi"}},
+ {"title": "2. The money trail", "places": {"office": "promissory note", "study": "bill of sale"}, "clash": {"whitmore.r2", "shaw.r2"}},
+ {"title": "3. The janitor", "places": {"cellar": "payment ledger"}, "clash": {"whitmore.r3", "pike.r3"}},
+ {"title": "4. The furnace", "places": {"furnace": "false teeth", "tea chest": "hunting knife"}, "clash": {"whitmore.r4", "clara.r4"}},
+ {"title": "5. The accusation", "places": {}, "clash": set()},
+]
